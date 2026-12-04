@@ -958,9 +958,10 @@ function begin_waiting()
             i += 1
             Utility.wait(0.1)
             if i >= 100
-                CampDebug(3, "A catastrophic error has occurred. All threads have become unresponsive. Please debug this issue or notify the author.")
-                i = 0
-                ;Fail by returning None. The mod needs to be fixed.
+                ;A thread whose OnUpdate never ran (a Papyrus stack was dropped, or the game was saved while it was queued) stays queued for good, and
+                ;every later placement would wait here for the full 10 seconds again. Reset the stuck threads so they can be used again.
+                int reset = ResetQueuedThreads()
+                CampDebug(2, "Placement threads did not finish within 10 seconds. " + reset + " stuck thread(s) were reset.")
                 return
             endif
         else
@@ -1039,6 +1040,132 @@ function TryToUnlockThread(ObjectReference akFuture)
     else
         CampDebug(2, "An unresponsive thread was successfully unlocked.")
     endif
+endFunction
+
+;Resets every placement thread that is still marked as queued (the same reset TryToUnlockThread does for one thread). Returns how many were reset.
+int function ResetQueuedThreads()
+    int count = 0
+    if thread01.queued()
+        thread01.force_unlock()
+        count += 1
+    endif
+    if thread02.queued()
+        thread02.force_unlock()
+        count += 1
+    endif
+    if thread03.queued()
+        thread03.force_unlock()
+        count += 1
+    endif
+    if thread04.queued()
+        thread04.force_unlock()
+        count += 1
+    endif
+    if thread05.queued()
+        thread05.force_unlock()
+        count += 1
+    endif
+    if thread06.queued()
+        thread06.force_unlock()
+        count += 1
+    endif
+    if thread07.queued()
+        thread07.force_unlock()
+        count += 1
+    endif
+    if thread08.queued()
+        thread08.force_unlock()
+        count += 1
+    endif
+    if thread09.queued()
+        thread09.force_unlock()
+        count += 1
+    endif
+    if thread10.queued()
+        thread10.force_unlock()
+        count += 1
+    endif
+    if thread11.queued()
+        thread11.force_unlock()
+        count += 1
+    endif
+    if thread12.queued()
+        thread12.force_unlock()
+        count += 1
+    endif
+    if thread13.queued()
+        thread13.force_unlock()
+        count += 1
+    endif
+    if thread14.queued()
+        thread14.force_unlock()
+        count += 1
+    endif
+    if thread15.queued()
+        thread15.force_unlock()
+        count += 1
+    endif
+    if thread16.queued()
+        thread16.force_unlock()
+        count += 1
+    endif
+    if thread17.queued()
+        thread17.force_unlock()
+        count += 1
+    endif
+    if thread18.queued()
+        thread18.force_unlock()
+        count += 1
+    endif
+    if thread19.queued()
+        thread19.force_unlock()
+        count += 1
+    endif
+    if thread20.queued()
+        thread20.force_unlock()
+        count += 1
+    endif
+    if thread21.queued()
+        thread21.force_unlock()
+        count += 1
+    endif
+    if thread22.queued()
+        thread22.force_unlock()
+        count += 1
+    endif
+    if thread23.queued()
+        thread23.force_unlock()
+        count += 1
+    endif
+    if thread24.queued()
+        thread24.force_unlock()
+        count += 1
+    endif
+    if thread25.queued()
+        thread25.force_unlock()
+        count += 1
+    endif
+    if thread26.queued()
+        thread26.force_unlock()
+        count += 1
+    endif
+    if thread27.queued()
+        thread27.force_unlock()
+        count += 1
+    endif
+    if thread28.queued()
+        thread28.force_unlock()
+        count += 1
+    endif
+    if thread29.queued()
+        thread29.force_unlock()
+        count += 1
+    endif
+    if thread30.queued()
+        thread30.force_unlock()
+        count += 1
+    endif
+    return count
 endFunction
 
 function SendEvent_OnObjectPlacementStart()

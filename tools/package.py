@@ -22,6 +22,11 @@ shutil.copyfile(os.path.join(HERE, "plugin", "build", "release", "Campfire.dll")
 shutil.copyfile(os.path.join(HERE, "build", "scripts", "_camp_skyuiconfigpanelscript.pex"), os.path.join(DEST, "scripts", "_camp_skyuiconfigpanelscript.pex"))
 shutil.copyfile(os.path.join(HERE, "src", "scripts", "_Camp_SkyUIConfigPanelScript.psc" if os.path.exists(os.path.join(HERE, "src", "scripts", "_Camp_SkyUIConfigPanelScript.psc")) else "_camp_skyuiconfigpanelscript.psc"),
                 os.path.join(DEST, "scripts", "source", "_Camp_SkyUIConfigPanelScript.psc"))
+# 1.2.1: the placement thread manager resets threads that never finished (the same script for the regular and the ESL build: it holds no FormIDs)
+shutil.copyfile(os.path.join(HERE, "build", "scripts", "_camp_objectplacementthreadmanager.pex"), os.path.join(DEST, "scripts", "_camp_objectplacementthreadmanager.pex"))
+_src = {n.lower(): n for n in os.listdir(os.path.join(HERE, "src", "scripts"))}
+shutil.copyfile(os.path.join(HERE, "src", "scripts", _src["_camp_objectplacementthreadmanager.psc"]),
+                os.path.join(DEST, "scripts", "source", "_Camp_ObjectPlacementThreadManager.psc"))
 shutil.copyfile(os.path.join(HERE, "docs", "README.txt"), os.path.join(DEST, "README.txt"))
 shutil.copyfile(os.path.join(HERE, "docs", "LICENSE-main.txt"), os.path.join(DEST, "LICENSE.txt"))
 files = [os.path.relpath(os.path.join(dp, f), DEST) for dp, _, fs in os.walk(DEST) for f in fs]

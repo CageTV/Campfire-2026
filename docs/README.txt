@@ -17,8 +17,17 @@ Every option, default, hover text and profile key is Campfire's own. Settings ar
 (Data/SKSE/Plugins/CampfireData/), so profiles you already have keep working. The SkyUI menu keeps only the Help page
 (troubleshooting wizards, tutorials, the guide).
 
-Nothing about how Campfire plays changes. The Campfire plugin and its API (CampUtil and friends) are untouched; only the menu script is
-rebuilt (its settings pages are gone and three helper functions were added for the new pages), and Campfire.dll draws the pages.
+Nothing about how Campfire plays changes. The Campfire plugin and its API (CampUtil and friends) are untouched; the menu script is
+rebuilt (its settings pages are gone and three helper functions were added for the new pages), Campfire.dll draws the pages, and the object placement
+thread manager resets stuck placement threads (1.2.1).
+
+CHANGES IN 1.2.1
+----------------
+Stuck placement threads are reset. A placement thread whose update was lost (the game was saved while it was queued, or Papyrus dropped its stack
+under heavy script load) stayed queued for good. Every later placement then waited the full 10 seconds and logged "A catastrophic error has occurred.
+All threads have become unresponsive", and could never recover. When the wait runs out, Campfire now resets the stuck threads and carries on; the
+log says how many were reset (a warning, not an error). The fixed script (_Camp_ObjectPlacementThreadManager) is in both builds. The message
+"Timed out waiting for placement system lock. Continuing anyway." is a separate, harmless timeout and is unchanged.
 
 CHANGES IN 1.1.2
 ----------------
